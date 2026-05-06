@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelby Kennedy Songs</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Josefin+Sans:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --deep:  #221409;
+  --dark:  #3a2010;
+  --mid:   #58341a;
+  --warm:  #7a4e28;
+  --tan:   #c4935a;
+  --tan2:  #dbb98a;
+  --cream: #f0e6d0;
+  --cream2:#ddd0b3;
+  --rust:  #9b3d1a;
+  --rust2: #c4521f;
+  --parch: #f5eed8;
+  --sage:  #4e7048;
+}
+
+body {
+  height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  font-family: 'Josefin Sans', sans-serif; color: var(--cream);
+  background:
+    radial-gradient(ellipse at 15% 0%,   rgba(130,75,30,.4)  0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(80,40,10,.35)  0%, transparent 55%),
+    var(--deep);
+}
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:900;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+
+/* SETUP BANNER */
+#setupBanner {
+  display:none;
+  background: linear-gradient(90deg, #5c2a08, #3a1a06);
+  border-bottom: 2px solid var(--rust2);
+  padding: .7rem 1.4rem;
+  font-size: .82rem;
+  color: var(--tan2);
+  line-height: 1.6;
+  flex-shrink: 0;
+}
+#setupBanner strong { color: #fff; }
+#setupBanner a { color: var(--tan2); }
+#setupBanner .close-banner {
+  float:right; cursor:pointer; font-size:1.1rem; line-height:1; color:var(--tan); margin-left:1rem;
+}
+
+/* HEADER */
+header {
+  flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:.8rem 1.4rem;
+  background:linear-gradient(180deg,var(--dark) 0%,var(--deep) 100%);
+  border-bottom:2px solid var(--tan); position:relative;
+}
+header::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px;
+  background:repeating-linear-gradient(90deg,var(--rust) 0,var(--rust) 5px,transparent 5px,transparent 9px);
+  opacity:.55;
+}
+.brand h1 {
+  font-family:'Special Elite',cursive; font-size:1.45rem; color:var(--tan2);
+  letter-spacing:.07em; text-shadow:1px 2px 4px rgba(0,0,0,.7);
+}
+.brand h1 em { color:var(--rust2); font-style:normal; }
+.brand-sub { font-size:.71rem; font-weight:300; color:var(--tan); letter-spacing:.04em; margin-top:.2rem; opacity:.9; }
+.brand-sub a { color:inherit; text-decoration:none; }
+.brand-sub a:hover { color:var(--tan2); }
+.hdr-btns { display:flex; gap:.55rem; flex-shrink:0; }
+
+/* BUTTONS */
+.btn {
+  font-family:'Josefin Sans',sans-serif; font-size:.78rem; font-weight:600;
+  letter-spacing:.09em; text-transform:uppercase; border:none; border-radius:3px;
+  padding:.48rem .95rem; cursor:pointer; transition:background .12s,box-shadow .12s;
+  white-space:nowrap; line-height:1;
+}
+.btn-rust  { background:var(--rust);  color:var(--cream); box-shadow:0 2px 6px rgba(0,0,0,.4); }
+.btn-rust:hover  { background:var(--rust2); }
+.btn-mid   { background:var(--mid);   color:var(--tan2);  border:1px solid var(--warm); }
+.btn-mid:hover   { background:var(--warm); color:var(--cream); }
+.btn-ghost { background:transparent;  color:var(--tan);   border:1px solid var(--warm); }
+.btn-ghost:hover { background:var(--mid); color:var(--cream); }
+.btn-del   { background:#5a160a; color:var(--cream2); border:1px solid #8a2010; }
+.btn-del:hover   { background:#8a2010; }
+.btn-sm { padding:.28rem .55rem; font-size:.7rem; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+
+/* LAYOUT */
+main { flex:1; display:flex; overflow:hidden; }
+.panel { flex:1; padding:1.1rem; overflow-y:auto; display:flex; flex-direction:column; gap:.7rem; min-width:0; }
+.panel+.panel { border-left:2px solid var(--mid); }
+.panel::-webkit-scrollbar { width:5px; }
+.panel::-webkit-scrollbar-track { background:var(--deep); }
+.panel::-webkit-scrollbar-thumb { background:var(--warm); border-radius:3px; }
+
+/* PLAYER */
+.player-box {
+  background:linear-gradient(135deg,var(--dark),var(--mid));
+  border:1px solid var(--warm); border-radius:5px; padding:.9rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.45);
+}
+audio { width:100%; height:38px; border-radius:3px; margin-bottom:.65rem; accent-color:var(--tan); }
+.np-bar { display:flex; align-items:center; gap:.55rem; }
+.np-label { font-family:'Special Elite',cursive; font-size:.8rem; color:var(--rust2); flex-shrink:0; }
+.np-title { flex:1; font-size:.88rem; font-weight:600; color:var(--tan2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.03em; }
+.nav-btns { display:flex; gap:.4rem; flex-shrink:0; }
+
+/* SECTION */
+.sec {
+  font-family:'Special Elite',cursive; font-size:.85rem; color:var(--tan);
+  letter-spacing:.11em; text-transform:uppercase;
+  display:flex; align-items:center; gap:.45rem;
+  padding-bottom:.45rem; border-bottom:1px solid var(--mid); flex-shrink:0;
+}
+.badge { background:var(--rust); color:var(--cream); font-family:'Josefin Sans',sans-serif; font-size:.65rem; font-weight:700; padding:.1rem .4rem; border-radius:2px; }
+
+/* ADD PANEL */
+.add-box {
+  background:linear-gradient(135deg,var(--dark),rgba(42,22,8,.95));
+  border:1px solid var(--warm); border-radius:5px; padding:1rem;
+  display:flex; flex-direction:column; gap:.6rem;
+}
+.add-box.hidden { display:none !important; }
+.hint { font-size:.77rem; color:var(--tan); opacity:.82; line-height:1.5; }
+.hint strong { color:var(--tan2); opacity:1; }
+.hint code { font-family:monospace; background:rgba(0,0,0,.3); padding:.1em .3em; border-radius:3px; font-size:.88em; }
+
+/* TEXT INPUTS */
+input[type="text"] {
+  width:100%; background:rgba(0,0,0,.38); color:var(--cream);
+  border:1px solid var(--warm); border-radius:4px; padding:.5rem .7rem;
+  font-family:'Josefin Sans',sans-serif; font-size:.86rem;
+  letter-spacing:.02em; outline:none; transition:border-color .13s;
+}
+input:focus { border-color:var(--tan); }
+input::placeholder { color:var(--warm); }
+.irow { display:flex; gap:.45rem; }
+.irow input { flex:1; }
+hr.div { border:none; border-top:1px solid var(--mid); }
+
+/* TRACK LIST */
+.track-list { list-style:none; display:flex; flex-direction:column; gap:.35rem; }
+.track-item {
+  display:flex; align-items:center; gap:.55rem; padding:.6rem .85rem;
+  background:linear-gradient(135deg,rgba(58,32,16,.6),rgba(40,22,8,.8));
+  border:1px solid var(--mid); border-left:3px solid transparent;
+  border-radius:4px; cursor:pointer; transition:all .13s;
+}
+.track-item:hover { border-color:var(--warm); border-left-color:var(--tan); }
+.track-item.active {
+  border-left-color:var(--rust2);
+  background:linear-gradient(135deg,rgba(100,50,20,.45),rgba(58,32,16,.75));
+  border-color:var(--rust);
+}
+.t-num  { font-family:'Special Elite',cursive; font-size:.72rem; color:var(--warm); min-width:1.1rem; text-align:center; flex-shrink:0; }
+.track-item.active .t-num  { color:var(--rust2); }
+.t-title { flex:1; font-size:.86rem; color:var(--cream2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.track-item.active .t-title { color:var(--tan2); font-weight:600; }
+.t-acts { display:flex; gap:.3rem; flex-shrink:0; }
+.empty  { font-size:.8rem; color:var(--warm); font-style:italic; text-align:center; padding:1.5rem; }
+
+/* LYRICS */
+.lyrics-top { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
+.lyrics-top .sec { flex:1; border-bottom:none; padding-bottom:0; }
+
+#lyrics {
+  flex:1; width:100%; resize:none; outline:none;
+  border:1px solid var(--warm); border-radius:4px;
+  background:rgba(0,0,0,.32); color:var(--parch);
+  padding:.75rem .9rem; line-height:1.85;
+  font-family:'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size:.97rem; letter-spacing:.01em;
+  white-space:pre-wrap; word-break:break-word; overflow-wrap:break-word;
+  tab-size:4; -moz-tab-size:4; transition:border-color .13s;
+}
+#lyrics:focus { border-color:var(--tan); }
+#lyrics::placeholder { color:var(--warm); font-style:italic; font-family:'Josefin Sans',sans-serif; font-size:.85rem; }
+
+/* MODALS */
+.modal-bg {
+  position:fixed; inset:0; z-index:800;
+  background:rgba(10,5,1,.85); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:1rem;
+}
+.modal-bg.hidden { display:none !important; }
+.modal {
+  background:linear-gradient(155deg,var(--dark),var(--deep));
+  border:1px solid var(--tan); border-radius:7px; padding:1.6rem;
+  width:100%; max-width:520px;
+  display:flex; flex-direction:column; gap:.9rem;
+  box-shadow:0 22px 65px rgba(0,0,0,.75);
+}
+.modal h2 { font-family:'Special Elite',cursive; color:var(--tan2); font-size:1.05rem; letter-spacing:.09em; }
+.modal-desc { font-size:.8rem; color:var(--tan); line-height:1.6; }
+.modal-desc ol { padding-left:1.2rem; }
+.modal-desc li { margin-bottom:.35rem; }
+.modal-desc a { color:var(--tan2); }
+.link-section { display:flex; flex-direction:column; gap:.5rem; }
+.link-label { font-size:.72rem; color:var(--tan); letter-spacing:.07em; text-transform:uppercase; font-weight:600; }
+.link-row { display:flex; gap:.45rem; align-items:stretch; }
+.link-box {
+  flex:1; background:rgba(0,0,0,.42); border:1px solid var(--warm); border-radius:4px;
+  padding:.6rem .8rem; font-family:monospace; font-size:.82rem;
+  color:var(--tan2); word-break:break-all; user-select:all; line-height:1.4; min-height:2.4rem;
+}
+.link-box.short  { color:#7fc27f; border-color:var(--sage); font-size:.9rem; font-weight:700; word-break:normal; }
+.link-box.loading{ color:var(--warm); font-style:italic; }
+.link-box.failed { color:#e07070; border-color:var(--rust); font-size:.78rem; }
+.modal-note { font-size:.73rem; color:var(--warm); opacity:.8; line-height:1.4; }
+.modal-foot { display:flex; gap:.55rem; justify-content:flex-end; flex-wrap:wrap; }
+
+/* TOAST */
+#toast {
+  position:fixed; bottom:1.1rem; left:50%; transform:translateX(-50%);
+  background:var(--dark); color:var(--tan2);
+  padding:.55rem 1.15rem; border:1px solid var(--tan);
+  border-radius:4px; font-size:.83rem; letter-spacing:.05em;
+  z-index:1000; display:none; box-shadow:0 4px 18px rgba(0,0,0,.6);
+  white-space:nowrap; pointer-events:none;
+}
+#toast.err { color:#e07070; border-color:var(--rust); }
+</style>
+</head>
+<body>
+
+<!-- Shown only when opened as file:// -->
+<div id="setupBanner">
+  <span class="close-banner" onclick="this.parentElement.style.display='none'">✕</span>
+  <strong>⚠ Audio won't play from a local file.</strong>
+  This player must be hosted online. See the <strong>How to Host</strong> button in the header for free 2-minute setup instructions.
+</div>
+
+<header>
+  <div class="brand">
+    <h1>Shelby <em>Kennedy</em> Songs</h1>
+    <div class="brand-sub">
+      <a href="mailto:shelbykkennedy@gmail.com">shelbykkennedy@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="tel:6155127561">615-512-7561</a>
+    </div>
+  </div>
+  <div class="hdr-btns">
+    <button class="btn btn-ghost btn-sm" onclick="openHostModal()">📖 How to Host</button>
+    <button class="btn btn-rust" onclick="openShare()">🔗 Share Playlist</button>
+    <button class="btn btn-mid"  onclick="toggleAdd()">＋ Add Track</button>
+  </div>
+</header>
+
+<main>
+  <div class="panel" style="max-width:400px;min-width:280px;">
+
+    <div class="player-box">
+      <audio id="audio" controls></audio>
+      <div class="np-bar">
+        <div class="nav-btns">
+          <button class="btn btn-ghost btn-sm" onclick="prevTrack()">⏮</button>
+          <button class="btn btn-ghost btn-sm" onclick="nextTrack()">⏭</button>
+        </div>
+        <span class="np-label">Now Playing:</span>
+        <div id="nowPlaying" class="np-title">—</div>
+      </div>
+    </div>
+
+    <div id="addBox" class="add-box hidden">
+      <div class="sec">📦 Dropbox Helper</div>
+      <div class="hint">
+        <strong>Step 1:</strong> Dropbox → right-click MP3 → Share → Copy link.<br>
+        <strong>Step 2:</strong> Paste below and click <strong>Convert</strong>.
+      </div>
+      <div class="irow">
+        <input type="text" id="dbRaw" placeholder="https://www.dropbox.com/scl/fi/…">
+        <button class="btn btn-mid btn-sm" onclick="convertLink()">Convert</button>
+      </div>
+      <input type="text" id="dbOut" readonly placeholder="Direct streaming link appears here…" onclick="this.select()">
+      <div class="hint" style="color:var(--sage);">✔ Converted to direct streaming URL.</div>
+      <hr class="div">
+      <div class="sec">＋ Add to Playlist</div>
+      <input type="text" id="newTitle" placeholder="Track title">
+      <input type="text" id="newUrl"   placeholder="Direct MP3 URL">
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-rust" onclick="addTrack()">Add Track</button>
+      </div>
+    </div>
+
+    <div class="sec">🎵 Playlist <span id="tCount" class="badge">0</span></div>
+    <ul id="playlist" class="track-list"></ul>
+    <div id="empty" class="empty">No tracks yet — click "Add Track" to begin.</div>
+
+  </div>
+
+  <div class="panel">
+    <div class="lyrics-top">
+      <div class="sec">📝 Lyrics</div>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost btn-sm" onclick="copyLyrics()">📋 Copy</button>
+    </div>
+    <div class="hint" style="flex-shrink:0;">Select a track, then paste lyrics. Line breaks from your PDF are preserved exactly.</div>
+    <textarea id="lyrics" placeholder="Select a track on the left, then paste your lyrics here…"></textarea>
+  </div>
+</main>
+
+<!-- HOW TO HOST MODAL -->
+<div id="hostModal" class="modal-bg hidden">
+  <div class="modal">
+    <h2>📖 How to Host This Player (Free, 2 min)</h2>
+    <p class="modal-desc">
+      Browsers block audio from local files for security. You need this file hosted at a real web address. GitHub Pages is free and permanent — no credit card needed.
+      <br><br>
+      <ol>
+        <li>Go to <a href="https://github.com" target="_blank">github.com</a> and create a free account (or log in).</li>
+        <li>Click <strong>New repository</strong>. Name it <code>shelby-songs</code>. Set it to <strong>Public</strong>. Click <strong>Create repository</strong>.</li>
+        <li>Click <strong>uploading an existing file</strong>, drag in this <code>index.html</code> file, then click <strong>Commit changes</strong>.</li>
+        <li>Go to <strong>Settings → Pages</strong>. Under <em>Branch</em>, select <strong>main</strong> and click <strong>Save</strong>.</li>
+        <li>Your player will be live at:<br><code>https://YOUR-USERNAME.github.io/shelby-songs/</code></li>
+      </ol>
+      <br>
+      That's your permanent URL — share it with anyone. Audio will play perfectly from there.
+    </p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeHostModal()">Close</button>
+      <button class="btn btn-rust" onclick="window.open('https://github.com/new','_blank')">Open GitHub →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="shareModal" class="modal-bg hidden">
+  <div class="modal">
+    <h2>🔗 Share This Playlist</h2>
+    <p class="modal-desc">Your playlist, song URLs, and all lyrics are encoded in this link.</p>
+
+    <div class="link-section">
+      <div class="link-label">🔗 Short Link</div>
+      <div class="link-row">
+        <div id="shortBox" class="link-box loading">Generating…</div>
+        <button id="copyShortBtn" class="btn btn-rust btn-sm" onclick="copyLink('short')" disabled>📋 Copy</button>
+      </div>
+    </div>
+
+    <div class="link-section">
+      <div class="link-label">📄 Full Link (backup)</div>
+      <div class="link-row">
+        <div id="fullBox" class="link-box">…</div>
+        <button class="btn btn-ghost btn-sm" onclick="copyLink('full')">📋 Copy</button>
+      </div>
+    </div>
+
+    <p class="modal-note" id="modalNote"></p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeShare()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================================================================
+   DETECT file:// and show banner
+================================================================ */
+if (location.protocol === 'file:') {
+  document.getElementById('setupBanner').style.display = 'block';
+}
+
+/* ================================================================
+   STATE
+================================================================ */
+let state = { tracks: [], current: -1 };
+
+const audioEl  = document.getElementById('audio');
+const lyricsEl = document.getElementById('lyrics');
+const listEl   = document.getElementById('playlist');
+const npEl     = document.getElementById('nowPlaying');
+const addBoxEl = document.getElementById('addBox');
+const emptyEl  = document.getElementById('empty');
+const tCountEl = document.getElementById('tCount');
+
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = location.hash.slice(1);
+  if (!hash) return;
+  try {
+    const parsed = JSON.parse(LZString.decompressFromEncodedURIComponent(hash) || 'null');
+    if (parsed && Array.isArray(parsed.tracks)) {
+      state = parsed;
+      renderList();
+      if (state.current >= 0 && state.current < state.tracks.length)
+        applyTrack(state.current, false);
+      toast('Playlist loaded!');
+    }
+  } catch(e) { console.warn('Bad hash', e); }
+});
+
+/* ================================================================
+   DROPBOX URL — convert to dl.dropboxusercontent.com
+================================================================ */
+function dropboxDirect(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('dropbox.com')) {
+      u.hostname = 'dl.dropboxusercontent.com';
+      u.searchParams.delete('dl');
+      u.searchParams.delete('raw');
+      return u.toString();
+    }
+  } catch(_) {}
+  return url;
+}
+
+/* ================================================================
+   LYRICS — per-track
+================================================================ */
+function saveLyrics() {
+  if (state.current >= 0 && state.current < state.tracks.length)
+    state.tracks[state.current].lyrics = lyricsEl.value;
+}
+
+function applyTrack(idx, autoPlay) {
+  saveLyrics();
+  state.current = idx;
+  const t = state.tracks[idx];
+
+  audioEl.pause();
+  audioEl.src = dropboxDirect(t.url);
+  npEl.textContent = t.title;
+  lyricsEl.value = (typeof t.lyrics === 'string') ? t.lyrics : '';
+  renderList();
+
+  if (autoPlay) {
+    const handler = () => {
+      audioEl.removeEventListener('canplay', handler);
+      audioEl.play().catch(err => {
+        console.warn('Play blocked:', err);
+        // SecurityError = file:// — banner already shown
+        if (err.name !== 'NotAllowedError') {
+          toast('Tap the ▶ button to play.', false);
+        }
+      });
+    };
+    audioEl.addEventListener('canplay', handler);
+    audioEl.load();
+  }
+}
+
+lyricsEl.addEventListener('input', saveLyrics);
+
+/* PDF PASTE — force text/plain, clean Mac PDF artefacts */
+lyricsEl.addEventListener('paste', function(e) {
+  e.preventDefault();
+  const cd = e.clipboardData || window.clipboardData;
+  let text = cd.getData('text/plain');
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  text = text.replace(/\u00AD\n(?=[a-zA-Z])/g, '');
+  text = text.replace(/\u00A0/g, ' ');
+  text = text.replace(/[\u200B\u200C\u200D\uFEFF]/g, '');
+  const s = this.selectionStart, f = this.selectionEnd;
+  this.value = this.value.substring(0, s) + text + this.value.substring(f);
+  this.selectionStart = this.selectionEnd = s + text.length;
+  saveLyrics();
+});
+
+/* ================================================================
+   PLAYLIST
+================================================================ */
+function renderList() {
+  emptyEl.style.display = state.tracks.length ? 'none' : 'block';
+  tCountEl.textContent  = state.tracks.length;
+  listEl.innerHTML = '';
+  state.tracks.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.className = 'track-item' + (i === state.current ? ' active' : '');
+    li.innerHTML =
+      `<span class="t-num">${i+1}</span>` +
+      `<span class="t-title">${esc(t.title)}</span>` +
+      `<div class="t-acts"><button class="btn btn-del btn-sm" onclick="removeTrack(${i},event)">✕</button></div>`;
+    li.addEventListener('click', () => applyTrack(i, true));
+    listEl.appendChild(li);
+  });
+}
+
+function addTrack() {
+  const tEl = document.getElementById('newTitle');
+  const uEl = document.getElementById('newUrl');
+  const title = tEl.value.trim() || 'Untitled Track';
+  let   url   = uEl.value.trim();
+  if (!url) { toast('Please enter an MP3 URL.', true); return; }
+  url = dropboxDirect(url);
+  saveLyrics();
+  state.tracks.push({ title, url, lyrics: '' });
+  tEl.value = ''; uEl.value = '';
+  applyTrack(state.tracks.length - 1, true);
+  persist();
+  toast('Track added!');
+}
+
+function removeTrack(idx, ev) {
+  ev && ev.stopPropagation();
+  saveLyrics();
+  state.tracks.splice(idx, 1);
+  if (state.current === idx) {
+    audioEl.pause(); audioEl.src = '';
+    npEl.textContent = '—'; lyricsEl.value = '';
+    if (state.tracks.length) applyTrack(Math.min(idx, state.tracks.length-1), false);
+    else { state.current = -1; renderList(); }
+  } else {
+    if (state.current > idx) state.current--;
+    renderList();
+  }
+  persist();
+}
+
+function prevTrack() {
+  if (!state.tracks.length) return;
+  saveLyrics();
+  applyTrack((state.current - 1 + state.tracks.length) % state.tracks.length, true);
+}
+function nextTrack() {
+  if (!state.tracks.length) return;
+  saveLyrics();
+  applyTrack((state.current + 1) % state.tracks.length, true);
+}
+audioEl.addEventListener('ended', nextTrack);
+
+/* ================================================================
+   DROPBOX CONVERT BUTTON
+================================================================ */
+function toggleAdd() { addBoxEl.classList.toggle('hidden'); }
+
+function convertLink() {
+  const raw = document.getElementById('dbRaw').value.trim();
+  if (!raw) return;
+  const out = dropboxDirect(raw);
+  document.getElementById('dbOut').value  = out;
+  document.getElementById('newUrl').value = out;
+  toast('Converted — add a title and click Add Track.');
+}
+
+/* ================================================================
+   PERSIST / SHARE
+================================================================ */
+function persist() {
+  saveLyrics();
+  const c = LZString.compressToEncodedURIComponent(JSON.stringify(state));
+  history.replaceState(null, '', '#' + c);
+  return c;
+}
+
+let _fullUrl = '', _shortUrl = '';
+
+async function openShare() {
+  const c   = persist();
+  _fullUrl  = location.origin + location.pathname + '#' + c;
+  _shortUrl = '';
+
+  const shortBox     = document.getElementById('shortBox');
+  const fullBox      = document.getElementById('fullBox');
+  const copyShortBtn = document.getElementById('copyShortBtn');
+  const note         = document.getElementById('modalNote');
+
+  shortBox.textContent  = 'Generating short link…';
+  shortBox.className    = 'link-box loading';
+  fullBox.textContent   = _fullUrl;
+  copyShortBtn.disabled = true;
+  note.textContent      = '';
+  document.getElementById('shareModal').classList.remove('hidden');
+
+  // Try is.gd first (reliable CORS)
+  try {
+    const r = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(_fullUrl)}`);
+    if (!r.ok) throw new Error('is.gd ' + r.status);
+    const d = await r.json();
+    _shortUrl = d.shorturl || '';
+    if (!_shortUrl) throw new Error('no url');
+    shortBox.textContent  = _shortUrl;
+    shortBox.className    = 'link-box short';
+    copyShortBtn.disabled = false;
+    note.textContent      = '✔ Short link ready via is.gd — free, no account needed.';
+    return;
+  } catch(e) { console.warn('is.gd failed', e); }
+
+  // Fallback: TinyURL
+  try {
+    const r2 = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(_fullUrl)}`);
+    if (!r2.ok) throw new Error('tinyurl ' + r2.status);
+    const txt = await r2.text();
+    if (!txt.startsWith('http')) throw new Error('bad response');
+    _shortUrl = txt.trim();
+    shortBox.textContent  = _shortUrl;
+    shortBox.className    = 'link-box short';
+    copyShortBtn.disabled = false;
+    note.textContent      = '✔ Short link ready via TinyURL.';
+    return;
+  } catch(e) { console.warn('tinyurl failed', e); }
+
+  shortBox.textContent = 'Auto-shortening unavailable. Copy the full link → paste into tinyurl.com to shorten manually.';
+  shortBox.className   = 'link-box failed';
+  note.textContent     = 'Tip: the full link below works perfectly — it just looks long.';
+}
+
+function closeShare() { document.getElementById('shareModal').classList.add('hidden'); }
+
+function copyLink(which) {
+  const url = which === 'short' ? _shortUrl : _fullUrl;
+  if (!url) return;
+  navigator.clipboard.writeText(url)
+    .then(() => toast(which === 'short' ? 'Short link copied!' : 'Full link copied!'))
+    .catch(() => prompt('Copy this link:', url));
+}
+
+document.getElementById('shareModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('shareModal')) closeShare();
+});
+
+/* HOST MODAL */
+function openHostModal()  { document.getElementById('hostModal').classList.remove('hidden'); }
+function closeHostModal() { document.getElementById('hostModal').classList.add('hidden'); }
+document.getElementById('hostModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('hostModal')) closeHostModal();
+});
+
+function copyLyrics() {
+  if (!lyricsEl.value) { toast('No lyrics to copy.', true); return; }
+  navigator.clipboard.writeText(lyricsEl.value)
+    .then(() => toast('Lyrics copied!'))
+    .catch(() => { lyricsEl.select(); document.execCommand('copy'); });
+}
+
+/* ================================================================
+   UTILS
+================================================================ */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+let _tt;
+function toast(msg, err=false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = err ? 'err' : '';
+  el.style.display = 'block';
+  clearTimeout(_tt);
+  _tt = setTimeout(() => el.style.display='none', 3000);
+}
+</script>
+</body>
+</html>
